@@ -55,3 +55,27 @@ class Employee( Person ):
         Person.__init__(self, name, idnumber)
 a = Employee("Rahul", 886012, 200000, "Intern")
 a.display()
+
+class Bird:
+    def __init__(self):
+        print("Bird is ready")
+
+    def whoisThis(self):
+        print("Bird")
+
+    def swim(self):
+        print("Swim faster")
+
+class Penguin(Bird):
+    def __init__(self):
+        print("Penguin is ready")
+        super().__init__()
+
+    def whoisThis(self):
+        print("Penguin")
+    def run(self):
+        print("Run faster")
+
+peggy = Penguin()
+peggy.whoisThis()
+peggy.swim()

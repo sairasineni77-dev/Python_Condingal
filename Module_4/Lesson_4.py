@@ -1,0 +1,43 @@
+class Student:
+    _schoolName = 'XYZ School'  # private class attribute
+
+    def __init__(self, name, age):
+        self._name=name  # private instance attribute
+
+    def __display(self):  # private method
+        print('This is private method.')
+
+std = Student("Bill", 25)
+#print(std.__schoolName)
+
+# Creating a Base class
+class Base:
+    def __init__(self):
+        self.a = "GeeksforGeeks"
+        self._c = "GeeksforGeeks"
+
+# Creating a derived class
+class Derived(Base):
+    def __init__(self):
+
+        # Calling constructor of
+        # Base class
+        Base.__init__(self)
+        print("Calling private member of base class: ")
+        print(self._c)
+# Driver code
+obj1 = Derived()
+print(obj1.a)
+print(obj1._c)
+
+class myClass:
+    __privateVar = 27;
+    def __privMeth(self):
+        print("I'm inside class myClass")
+
+    def hello(self):
+        print("Private Variable value: ",myClass.__privateVar)
+
+foo = myClass()
+foo.hello()
+#print(foo.__privateVar)

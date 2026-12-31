@@ -47,8 +47,9 @@ class RestaurantOrderManagement:
         bg_width, bg_height = 800, 600
         canvas = tk.Canvas(root, width=bg_width, height=bg_height)
         canvas.pack()
-
-        original_image = tk.PhotoImage(file="background.png")
+        print("Check 1")
+        original_image = tk.PhotoImage(file="Butterfly.jpeg")
+        print("Check 2")
         background_image = original_image.subsample(original_image.width() // bg_width, original_image.heigth() // bg_height)
 
         canvas.create_image(0, 0, anchor=tk.NW, image=background_image)
@@ -63,4 +64,32 @@ class RestaurantOrderManagement:
             price = self.menu_items[item] * rate
             label.config(text=f"{item} ({symbol}{price}):")
 
-            
+    def place_order(self):
+        total_cost = 0
+        order_summary = "Order Summary: \n"
+        currency = self.currency_var.get()
+        symbol = "₹" if currency == "INR" else "$"
+        rate = self.exchange_rate if currency == "INR" else 1
+
+        for item, entry in self.menu_quantities.items():
+            quantity = entry.get()
+            if quantity.isdigit():
+                quantity = int(quantity)
+                price = self.menu_items[item] * rate
+                cost = quantity * price
+                total_cost += cost
+
+                if quantity > 0:
+                    order_summary += (f"(item): {quantity} x {symbol}{price} = {symbol}{cost}\n")
+
+            if total_cost > 0:
+                order_summary += f"\nTotal Cost: {symbol}{total_cost}"
+                messagebox.showinfo("Order Placed", order_summary)
+            else:
+                messagebox.showerror("Error", "Please do order at least one item.")
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = RestaurantOrderManagement(root)
+    root.geometry("800x600")
+    root.mainloop()

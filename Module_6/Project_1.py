@@ -1,4 +1,7 @@
 import tkinter as tk
+# Added
+import os
+from PIL import Image, ImageTk
 from tkinter import ttk, messagebox
 
 class RestaurantOrderManagement:
@@ -47,11 +50,14 @@ class RestaurantOrderManagement:
         bg_width, bg_height = 800, 600
         canvas = tk.Canvas(root, width=bg_width, height=bg_height)
         canvas.pack()
+        
         print("Check 1")
-        original_image = tk.PhotoImage(file="Butterfly.jpeg")
+        # Added
+        image_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Butterfly.png")
+        original_image = Image.open(image_path).resize((bg_width, bg_height))
         print("Check 2")
-        background_image = original_image.subsample(original_image.width() // bg_width, original_image.heigth() // bg_height)
-
+        # Turn it into an image tkinter can show
+        background_image = ImageTk.PhotoImage(original_image)
         canvas.create_image(0, 0, anchor=tk.NW, image=background_image)
         canvas.image = background_image
 
